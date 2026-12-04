@@ -1,0 +1,10 @@
+{
+  "name": "hellcorp-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build-time tooling (not shipped inside the lab images)",
+  "dependencies": {
+    "acorn": "8.12.1",
+    "yaml": "2.5.1"
+  }
+}

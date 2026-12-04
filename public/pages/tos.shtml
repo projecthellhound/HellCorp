@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELLCORP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/hellcorp.css"></head>
+<body><div class="app">
+<header class="topbar"><a class="brand" href="/"><span class="wm">HELL<em>CORP</em></span><small>ENTERPRISE SOLUTIONS</small></a><div class="top-right"><a class="btn btn-ghost btn-sm" href="/catalog">Catalog</a><a class="btn btn-red btn-sm" href="/login">Sign in</a></div></header>
+<main class="view"><div class="doc">
+<div class="eyebrow">LEGAL</div>
+<h1>TERMS OF SERVICE</h1>
+<p>Last updated: <!--#echo var="DATE_LOCAL" --></p>
+<h2>1. Acceptance of terms</h2><p>By accessing the HellCorp marketplace you agree to be bound by these Terms of Service. All transactions are conducted through escrow.</p>
+<h2>2. User accounts</h2><p>You are responsible for keeping your account credentials confidential. HellCorp is not liable for unauthorised access caused by shared or weak credentials. PGP-signed communications are recommended for sensitive transactions.</p>
+<h2>3. Prohibited activities</h2><p>Sharing access credentials, attempting to deanonymise other users, and chargeback or payment fraud against the platform are prohibited and result in account termination.</p>
+<h2>4. Escrow policy</h2><p>Transactions above the escrow threshold are processed through mandatory escrow. Funds are released to the vendor after buyer confirmation, or after 14 days without a dispute. Disputes are resolved by HellCorp arbitration.</p>
+<h2>5. Digital delivery</h2><p>All products are digital assets delivered through an encrypted channel. Standard delivery is within 24 hours of escrow confirmation.</p>
+<h2>6. Liability</h2><p>HellCorp operates as a marketplace platform. We are not responsible for the content or quality of listed products; use them at your own risk.</p>
+<h2>7. Privacy</h2><p>We collect minimal data. Access logs are purged every 72 hours.</p>
+<div class="box">Server: <!--#echo var="SERVER_SOFTWARE" --> | Your IP: <!--#echo var="REMOTE_ADDR" --><br>Document generated at <!--#echo var="DATE_GMT" --></div>
+</div></main>
+<footer class="footer"><div class="brand"><span class="wm">HELL<em>CORP</em></span></div><small>© 2026 HELLCORP — ALL RIGHTS RESERVED</small></footer>
+</div></body></html>

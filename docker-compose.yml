@@ -1,0 +1,128 @@
+# HellCorp local lab. Everything the learner attacks lives on the internal "lab" network, which has no
+# route to the internet or to the host's LAN. Only three loopback-only ports are published.
+name: hellcorp
+
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  nginx:
+    <<: *hardened
+    build: { context: ., target: nginx }
+    ports: ["127.0.0.1:3000:80"]          # the lab: http://localhost:3000
+    depends_on: { app: { condition: service_healthy } }
+    volumes: ["mysql_dumps:/usr/share/nginx/html/dumps:ro"]  # OOB SQLi retrieval channel, see mysql service
+    networks: [edge, lab]
+    mem_limit: 128m
+    pids_limit: 128
+
+  app:
+    <<: *hardened
+    build: { context: ., target: app }
+    env_file: ./lab/exposed.env            # same file the lab leaks at /.env, so what is leaked is true
+    cap_drop: [ALL]
+    depends_on:
+      mysql: { condition: service_healthy }
+      mongodb: { condition: service_started }
+      redis: { condition: service_started }
+      mailpit: { condition: service_started }
+    volumes: ["app_uploads:/app/uploads", "app_logs:/app/logs"]
+    networks: [lab]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+
+  mysql:
+    <<: *hardened
+    build: { context: ., target: mysql }
+    # secure-file-priv="" + FILE grant below (see db/schema.sql) are intentional: this is what makes the
+    # out-of-band SQLi technique work (INTO OUTFILE into the shared volume, retrieved over HTTP via nginx).
+    command: --secure-file-priv=""
+    environment:
+      MYSQL_ROOT_PASSWORD: r00t_p4ss         # keep in sync with lab/exposed.env (tools/check-lab.js verifies)
+      MYSQL_DATABASE: hellcorp
+      MYSQL_USER: hellcorp
+      MYSQL_PASSWORD: h3llc0rp_db_p4ss
+    volumes: ["mysql_data:/var/lib/mysql", "mysql_dumps:/var/lib/mysql-files"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uhellcorp", "-ph3llc0rp_db_p4ss"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [lab]
+    mem_limit: 768m
+    pids_limit: 256
+
+  mongodb:
+    <<: *hardened
+    image: mongo:6
+    volumes: ["mongo_data:/data/db"]
+    networks: [lab]
+    mem_limit: 512m
+    pids_limit: 256
+
+  redis:
+    <<: *hardened
+    image: redis:7-alpine
+    networks: [lab]
+    mem_limit: 128m
+    pids_limit: 64
+
+  mailpit:                                  # local mail sink: reset / contact emails land here, never on the internet
+    <<: *hardened
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025"]         # inbox UI: http://localhost:8025
+    networks: [lab, edge]
+    mem_limit: 128m
+    pids_limit: 64
+
+  metadata:
+    <<: *hardened
+    build: { context: ., target: mock-metadata }
+    cap_drop: [ALL]
+    networks: [lab]
+    mem_limit: 96m
+    pids_limit: 64
+
+  s3:
+    <<: *hardened
+    build: { context: ., target: mock-s3 }
+    cap_drop: [ALL]
+    networks: [lab]
+    mem_limit: 96m
+    pids_limit: 64
+
+  triager:                                  # grades reports; NOT reachable from the lab network
+    <<: *hardened
+    build: { context: ., target: triager }
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:4000:4000"]         # triage console: http://localhost:4000
+    environment:
+      TRIAGER_PORT: "4000"
+      TARGET_URL: http://nginx:80
+      TARGET_SRC: /target
+      HUNTER_HANDLE: ${HUNTER_HANDLE:-hunter}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-nvidia/llama-3.1-nemotron-ultra-253b-v1}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+    volumes: ["triager_data:/triager/data"]
+    depends_on: [nginx]
+    networks: [edge]
+    mem_limit: 256m
+    pids_limit: 128
+
+volumes:
+  mysql_data:
+  mongo_data:
+  app_uploads:
+  app_logs:
+  triager_data:
+  mysql_dumps:  # OOB SQLi: shared between mysql (writes via INTO OUTFILE) and nginx (serves it at /dumps/)
+
+networks:
+  edge:                                     # host-facing; the triager reaches the lab only through nginx here
+    driver: bridge
+  lab:                                      # the sandbox: no outbound route (internal), no published ports
+    driver: bridge
+    internal: true

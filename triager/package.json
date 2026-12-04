@@ -1,0 +1,10 @@
+{
+  "name": "hellcorp-triager",
+  "version": "0.1.0",
+  "description": "LLM triager for the HellCorp bug-hunting lab",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/e2e.js" },
+  "dependencies": { "express": "^4.21.0" },
+  "engines": { "node": ">=18" },
+  "private": true
+}

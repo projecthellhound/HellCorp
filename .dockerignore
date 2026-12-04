@@ -1,0 +1,15 @@
+.git
+**/node_modules
+.env
+.env.*
+logs
+uploads
+docs
+README.md
+LICENSE
+Image
+test
+triager/test
+triager/data
+*.md
+legacy

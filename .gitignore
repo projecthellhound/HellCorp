@@ -1,0 +1,25 @@
+# Host-side settings (LLM key) - never committed, never baked into an image
+.env
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# User uploads
+uploads/*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Build artifacts
+dist/
+build/
+
+# OS files
+.DS_Store

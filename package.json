@@ -1,0 +1,45 @@
+{
+  "name": "hellcorp",
+  "version": "3.1.0",
+  "description": "HellCorp - local bug-hunting lab target",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js",
+    "test": "node test/boot.test.js && node tools/check-routes.js && node tools/check-lab.js",
+    "check": "node tools/check-routes.js && node tools/check-lab.js",
+    "ui": "node test/ui-server.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.5",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.0",
+    "chokidar": "^3.6.0",
+    "connect-redis": "^7.1.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "express-graphql": "^0.12.0",
+    "express-session": "^1.18.0",
+    "graphql": "^16.9.0",
+    "jsonwebtoken": "^9.0.0",
+    "ldapjs": "^3.0.7",
+    "mongodb": "^6.8.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^6.9.0",
+    "nunjucks": "^3.2.4",
+    "redis": "^4.7.0",
+    "uuid": "^10.0.0",
+    "xml2js": "^0.6.2",
+    "xpath": "^0.0.34"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "mingo": "^7.2.8"
+  }
+}

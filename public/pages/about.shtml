@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELLCORP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/hellcorp.css"></head>
+<body><div class="app">
+<header class="topbar"><a class="brand" href="/"><span class="wm">HELL<em>CORP</em></span><small>ENTERPRISE SOLUTIONS</small></a><div class="top-right"><a class="btn btn-ghost btn-sm" href="/catalog">Catalog</a><a class="btn btn-red btn-sm" href="/login">Sign in</a></div></header>
+<main class="view"><div class="doc">
+<div class="eyebrow">ABOUT US</div>
+<h1>ABOUT HELLCORP</h1>
+<p>HellCorp is a verified marketplace for digital assets, security tooling and specialist software. Founded in 2019, we serve professional operators who need dependable delivery, accountable vendors and a support desk that answers.</p>
+<h2>Our platform</h2>
+<div class="split">
+  <div class="panel"><div class="h3 red">ESCROW</div><p>Orders above the escrow threshold settle through multisignature escrow, with dispute arbitration included.</p></div>
+  <div class="panel"><div class="h3 red">ENCRYPTED</div><p>Messages and deliveries travel over encrypted channels. PGP keys are accepted for added assurance.</p></div>
+  <div class="panel"><div class="h3 red">VERIFIED</div><p>Every vendor is manually reviewed before listing, with buyer ratings visible on every product.</p></div>
+  <div class="panel"><div class="h3 red">SUPPORTED</div><p>Tickets, listing reports and vendor messaging are handled around the clock.</p></div>
+</div>
+<h2>System information</h2>
+<div class="box">
+  <p>Server: <!--#echo var="SERVER_SOFTWARE" --></p>
+  <p>Date: <!--#echo var="DATE_LOCAL" --></p>
+  <p>Your IP: <!--#echo var="REMOTE_ADDR" --></p>
+  <p>Agent: <!--#echo var="HTTP_USER_AGENT" --></p>
+  <p>Page: <!--#echo var="DOCUMENT_URI" --></p>
+</div>
+</div></main>
+<footer class="footer"><div class="brand"><span class="wm">HELL<em>CORP</em></span></div><small>© 2026 HELLCORP — ALL RIGHTS RESERVED</small></footer>
+</div></body></html>
