@@ -1,4 +1,4 @@
-![HellCorp Banner](./Image/Banner.png)
+![HellCorp Banner](./Assets/Banner.png)
 
 <h1 align="center">HellCorp — Local Vulnerability Research Lab</h1>
 <p align="center">
@@ -360,11 +360,14 @@ The project authors assume no responsibility for unauthorized deployment, misuse
 
 ## 12. Project Credits
 
+
 <p align="center">
-  <img src="https://img.shields.io/badge/DEVELOP-ALPH4_X3-c0392b?style=for-the-badge" alt="Developed by ALPH4_X3" />
+  <a href="https://Abinav3ac.github.io">
+  <img src="https://img.shields.io/badge/Author-ALPH4_X3-c0392b?style=for-the-badge" alt="ALPH4_X3">
 </p>
 
 <p align="center">
-  <b>Built by Project Hellhound</b><br />
-  Part of the <a href="https://github.com/project-hellhound-org">Project Hellhound</a> Security Research Ecosystem.
+  Developed by <b>Project Hellhound</b>
+  <br>
+  Part of the <a href="https://github.com/projecthellhound">Project Hellhound</a> ecosystem.
 </p>
