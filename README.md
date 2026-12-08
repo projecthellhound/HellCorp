@@ -1,15 +1,26 @@
 ![HellCorp Banner](./Assets/Banner.png)
 
-<h1 align="center">HellCorp — Local Vulnerability Research Lab</h1>
+<h1 align="center">HELLCORP Global Enterprise (HGE).</h1>
 <p align="center">
   <b>A deliberately vulnerable web application for hands-on security testing, exploit validation, and vulnerability-report practice.</b>
 </p>
+
 <p align="center">
-  <img src="https://img.shields.io/badge/PROJECT-HELLCORP-c0392b?style=for-the-badge" alt="Project HellCorp" />
-  <img src="https://img.shields.io/badge/PURPOSE-SECURITY%20RESEARCH-black?style=for-the-badge" alt="Security Research" />
-  <img src="https://img.shields.io/badge/ENVIRONMENT-DOCKER-blue?style=for-the-badge" alt="Docker Environment" />
-  <img src="https://img.shields.io/badge/STATUS-ACTIVE-success?style=for-the-badge" alt="Active" />
+  <img src="https://img.shields.io/badge/PROJECT-HELLHOUND-c0392b?style=for-the-badge" alt="HellCorp" />
+  <img src="https://img.shields.io/badge/TYPE-ENTERPRISE%20LAB-2c3e50?style=for-the-badge" alt="Enterprise Lab" />
+  <img src="https://img.shields.io/badge/ENVIRONMENT-DOCKER-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/SECURITY-INTENTIONALLY%20VULNERABLE-bc3c3c?style=for-the-badge" alt="Intentionally Vulnerable" />
+  <img src="https://img.shields.io/badge/DOMAIN-OFFENSIVE%20SECURITY-8e44ad?style=for-the-badge" alt="Offensive Security" />
+  <img src="https://img.shields.io/badge/FOCUS-EXPLOITATION%20RESEARCH-black?style=for-the-badge" alt="Exploitation Research" />
+  <img src="https://img.shields.io/badge/DEPLOYMENT-SELF--HOSTED-34495e?style=for-the-badge" alt="Self Hosted" />
+  <img src="https://img.shields.io/badge/STATUS-ACTIVE-27ae60?style=for-the-badge" alt="Active" />
+  <img src="https://img.shields.io/badge/WEB_APP-SECURITY_LAB-8E44AD?style=for-the-badge" alt="Web Application Security Lab" />
+  <img src="https://img.shields.io/badge/VULNERABILITIES-OWASP_TOP_10-C0392B?style=for-the-badge" alt="OWASP Top 10" />
+  <img src="https://img.shields.io/badge/ATTACK_SURFACE-ENTERPRISE_WEB-2471A3?style=for-the-badge" alt="Enterprise Web Attack Surface" />
+  <img src="https://img.shields.io/badge/TESTING-PENETRATION_TESTING-34495E?style=for-the-badge" alt="Penetration Testing" />
+  <img src="https://img.shields.io/badge/RESEARCH-WEB_EXPLOITATION-922B21?style=for-the-badge" alt="Web Exploitation Research" />
 </p>
+
 
 ---
 
