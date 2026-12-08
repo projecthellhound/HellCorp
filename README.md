@@ -1,8 +1,7 @@
 ![HellCorp Banner](./Assets/Banner.png)
 
-<h1 align="center">HELLCORP Global Enterprise (HGE).</h1>
-<p align="center">
-  <b>A deliberately vulnerable web application for hands-on security testing, exploit validation, and vulnerability-report practice.</b>
+<h1 align="center">HellCorp-Vuln Env</h1>
+<h3 align="center">An Enterprise Playground for Offensive Security Research</h3>
 </p>
 
 <p align="center">
