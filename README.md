@@ -1,6 +1,6 @@
 ![HellCorp Banner](./Assets/Banner.png)
 
-<h1 align="center">HellCorp-Vuln Env</h1>
+<h1 align="center">HellCorp Global Enterprise</h1>
 <h3 align="center">An Enterprise Playground for Offensive Security Research</h3>
 </p>
 
